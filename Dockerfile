@@ -3,6 +3,9 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+# Install Python and build tools for native modules (better-sqlite3)
+RUN apk add --no-cache python3 make g++ gcc libc-dev linux-headers
+
 # Copy server package files
 COPY server/package*.json ./server/
 RUN cd server && npm install --production
