@@ -1,0 +1,318 @@
+{
+  "test_user": {
+    "wallet": "test_user",
+    "joinedAt": "2026-06-14T16:18:54.996Z",
+    "userNumber": 1,
+    "collectibles": [
+      "icebreaker",
+      "lead_janitor",
+      "first_fish",
+      "founding_member",
+      "feeder_1"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 0,
+      "feeds": 1,
+      "messages": 1,
+      "communityFood": 0,
+      "cleanSeconds": 2,
+      "aliveStreakDays": 0,
+      "totalSpent": 51,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "test_user2": {
+    "wallet": "test_user2",
+    "joinedAt": "2026-06-14T16:21:33.918Z",
+    "userNumber": 2,
+    "collectibles": [
+      "first_fish",
+      "founding_member"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 50,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "anonymous": {
+    "wallet": "anonymous",
+    "joinedAt": "2026-06-14T16:35:19.108Z",
+    "userNumber": 3,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "launch_party",
+      "event_hunter"
+    ],
+    "stats": {
+      "fishBought": 3,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0.8120000000000005,
+      "aliveStreakDays": 0,
+      "totalSpent": 320,
+      "daysActive": 0,
+      "eventsJoined": 1
+    },
+    "claimedEvents": [
+      "launch-party"
+    ],
+    "eventCollectibles": [
+      {
+        "id": "launch_party",
+        "name": "Launch Party",
+        "description": "You were there at the beginning",
+        "type": "event",
+        "eventId": "launch-party",
+        "claimedAt": "2026-06-14T19:09:40.856Z"
+      }
+    ]
+  },
+  "dev_test_wallet": {
+    "wallet": "dev_test_wallet",
+    "joinedAt": "2026-06-14T16:35:32.857Z",
+    "userNumber": 4,
+    "collectibles": [],
+    "stats": {
+      "fishBought": 0,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 0,
+      "daysActive": 0,
+      "eventsJoined": 0
+    },
+    "claimedEvents": [
+      "launch-party"
+    ],
+    "eventCollectibles": [
+      {
+        "id": "launch_party",
+        "name": "Launch Party",
+        "description": "You were there at the beginning",
+        "type": "event",
+        "eventId": "launch-party",
+        "claimedAt": "2026-06-14T19:08:34.754Z"
+      }
+    ]
+  },
+  "test_barb": {
+    "wallet": "test_barb",
+    "joinedAt": "2026-06-14T17:29:42.327Z",
+    "userNumber": 5,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "whale_come_aboard",
+      "tycoon_1",
+      "tycoon_2",
+      "tycoon_3"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 1,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 12000000,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "test_tang": {
+    "wallet": "test_tang",
+    "joinedAt": "2026-06-14T17:39:46.697Z",
+    "userNumber": 6,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "whale_come_aboard",
+      "tycoon_1",
+      "tycoon_2",
+      "tycoon_3"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 1,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 12000000,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "test_upgrade": {
+    "wallet": "test_upgrade",
+    "joinedAt": "2026-06-14T17:56:57.149Z",
+    "userNumber": 7,
+    "collectibles": [
+      "first_fish",
+      "founding_member"
+    ],
+    "stats": {
+      "fishBought": 2,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 1200,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "dev_wallet_1781464880407": {
+    "wallet": "dev_wallet_1781464880407",
+    "joinedAt": "2026-06-14T19:21:20.412Z",
+    "userNumber": 8,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "tycoon_1",
+      "tycoon_2",
+      "tycoon_3"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 1200000,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "dev_wallet_1781464887171": {
+    "wallet": "dev_wallet_1781464887171",
+    "joinedAt": "2026-06-14T19:21:27.177Z",
+    "userNumber": 9,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "tycoon_1",
+      "tycoon_2",
+      "tycoon_3"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 1200000,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "dev_wallet_1781464895153": {
+    "wallet": "dev_wallet_1781464895153",
+    "joinedAt": "2026-06-14T19:21:35.161Z",
+    "userNumber": 10,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "tycoon_1",
+      "tycoon_2",
+      "tycoon_3"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 1200000,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "dev_wallet_1781465327626": {
+    "wallet": "dev_wallet_1781465327626",
+    "joinedAt": "2026-06-14T19:28:47.632Z",
+    "userNumber": 11,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "tycoon_1",
+      "tycoon_2",
+      "tycoon_3"
+    ],
+    "stats": {
+      "fishBought": 1,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 0,
+      "communityFood": 0,
+      "cleanSeconds": 0,
+      "aliveStreakDays": 0,
+      "totalSpent": 1200000,
+      "daysActive": 0,
+      "eventsJoined": 0
+    }
+  },
+  "0x7f1663a215ac6ff855fd2575e4d0fc22c35f289f": {
+    "wallet": "0x7f1663a215ac6ff855fd2575e4d0fc22c35f289f",
+    "joinedAt": "2026-06-15T01:18:10.699Z",
+    "userNumber": 12,
+    "collectibles": [
+      "first_fish",
+      "founding_member",
+      "launch_party",
+      "event_hunter",
+      "icebreaker"
+    ],
+    "stats": {
+      "fishBought": 3,
+      "biggestFishBought": 0,
+      "feeds": 0,
+      "messages": 1,
+      "communityFood": 0,
+      "cleanSeconds": 0.09,
+      "aliveStreakDays": 0,
+      "totalSpent": 360,
+      "daysActive": 0,
+      "eventsJoined": 1
+    },
+    "claimedEvents": [
+      "launch-party"
+    ],
+    "eventCollectibles": [
+      {
+        "id": "launch_party",
+        "name": "Launch Party",
+        "description": "You were there at the beginning",
+        "type": "event",
+        "eventId": "launch-party",
+        "claimedAt": "2026-06-15T01:18:16.489Z"
+      }
+    ]
+  }
+}

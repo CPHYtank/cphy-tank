@@ -1,0 +1,1224 @@
+[
+  {
+    "wallet": 1,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "minnow-1782668904715",
+            "type": "minnow",
+            "custom_name": "Bubbles",
+            "name": "Minnow",
+            "size": 20,
+            "color": "#00FF00"
+          },
+          "txHash": "0x22e8925ebf7f18fe641c455d291d5dd0b6f263f11c5c14e34da16aa85dbc7173",
+          "tokensSpent": 120,
+          "fishType": "minnow"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361420
+        }
+      },
+      {
+        "action": "feedIndividual",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Fed Bubbles! Hunger: 100%"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361421
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 2,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "barb-1782668914815",
+            "type": "barb",
+            "custom_name": "KingMidas",
+            "name": "Barb",
+            "size": 160,
+            "color": "#9932CC"
+          },
+          "txHash": "0x3eb7dfc57ad4606195db9095d2c6b27c6af7ceb277e22d5cf12bd0e617d43bc9",
+          "tokensSpent": 120000,
+          "fishType": "barb"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361422
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 50/100 (+50)"
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 BigSpender tipped NewbieNemo 500 CPHY!",
+          "amount": 500
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361424
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 3,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "guppy-1782668925458",
+            "type": "guppy",
+            "custom_name": "Glitter",
+            "name": "Guppy",
+            "size": 40,
+            "color": "#FF0000"
+          },
+          "txHash": "0x2674013ce31618968b5267e99dce842434d891e5372de7125be6b76da22fcd0d",
+          "tokensSpent": 1200,
+          "fishType": "guppy"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361425
+        }
+      },
+      {
+        "action": "sendDM",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "id": 39
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361426
+        }
+      },
+      {
+        "action": "addFriend",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Friend request sent"
+        }
+      },
+      {
+        "action": "react",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Reaction added",
+          "reactions": {
+            "❤️": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 4,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "clownfish-1782668930473",
+            "type": "clownfish",
+            "custom_name": "Nemo",
+            "name": "Clownfish",
+            "size": 80,
+            "color": "#FF6600"
+          },
+          "txHash": "0xd670f120fc19bac67b8bcae3a3500042db83378ff96561f6b42c5d7c709e18a2",
+          "tokensSpent": 12000,
+          "fishType": "clownfish"
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 60/100 (+10)"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361427
+        }
+      },
+      {
+        "action": "feedIndividual",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Fed Nemo! Hunger: 100%"
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 85/100 (+25)"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361428
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 5,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "barb-1782668945880",
+            "type": "barb",
+            "custom_name": "Barbarella",
+            "name": "Barb",
+            "size": 160,
+            "color": "#9932CC"
+          },
+          "txHash": "0xfa2b0e9c8018f2803ba8966ad7dc38e90a28dd3d0d568561e63f0e00772aaac6",
+          "tokensSpent": 120000,
+          "fishType": "barb"
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 GenerousGeorge tipped NewbieNemo 100 CPHY!",
+          "amount": 100
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361430
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 GenerousGeorge tipped ChattyCathy 200 CPHY!",
+          "amount": 200
+        }
+      },
+      {
+        "action": "sendDM",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "id": 40
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 6,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "barb-1782668956544",
+            "type": "barb",
+            "custom_name": "OceanKing",
+            "name": "Barb",
+            "size": 160,
+            "color": "#9932CC"
+          },
+          "txHash": "0x1450bef0358db47877faab19a9f3e6b62360ef8097c2cb2ec0066a1fe73edc29",
+          "tokensSpent": 120000,
+          "fishType": "barb"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361432
+        }
+      },
+      {
+        "action": "upgradeTank",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "level": 2,
+          "name": "Community Tank"
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+100)"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361433
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 7,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "minnow-1782668966464",
+            "type": "minnow",
+            "custom_name": "Doge",
+            "name": "Minnow",
+            "size": 20,
+            "color": "#00FF00"
+          },
+          "txHash": "0xcce300f6e49a25ad8aab9f562b7897e0dde381b69fb805a9fcaf8bb7283a77d0",
+          "tokensSpent": 120,
+          "fishType": "minnow"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361434
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361435
+        }
+      },
+      {
+        "action": "react",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Reaction added",
+          "reactions": {
+            "😂": 1
+          }
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+5)"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 8,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "guppy-1782668972201",
+            "type": "guppy",
+            "custom_name": "Shadow",
+            "name": "Guppy",
+            "size": 40,
+            "color": "#FF0000"
+          },
+          "txHash": "0xf1e9f4ff42d2769588802cf255c4c06e235a06742579e8f76aa3562db0cc12d6",
+          "tokensSpent": 1200,
+          "fishType": "guppy"
+        }
+      },
+      {
+        "action": "feedIndividual",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Fed Shadow! Hunger: 100%"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361436
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+2)"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 9,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "barb-1782668986998",
+            "type": "barb",
+            "custom_name": "Champion",
+            "name": "Barb",
+            "size": 160,
+            "color": "#9932CC"
+          },
+          "txHash": "0xd129544bb094d570082cccac4d78be8764cc7c404c6418dd8cf4a4cf1ca96f7d",
+          "tokensSpent": 120000,
+          "fishType": "barb"
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+75)"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361437
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 LeaderboardChaser tipped FishArtist 1000 CPHY!",
+          "amount": 1000
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361439
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 10,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "clownfish-1782668993405",
+            "type": "clownfish",
+            "custom_name": "Picasso",
+            "name": "Clownfish",
+            "size": 80,
+            "color": "#FF6600"
+          },
+          "txHash": "0x1180ec461449a44601c3230f5d663334bc40b2962d85069456689e82e4c352d0",
+          "tokensSpent": 12000,
+          "fishType": "clownfish"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361440
+        }
+      },
+      {
+        "action": "sendDM",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "id": 41
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+15)"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 11,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "barb-1782669003345",
+            "type": "barb",
+            "custom_name": "Fibonacci",
+            "name": "Barb",
+            "size": 160,
+            "color": "#9932CC"
+          },
+          "txHash": "0x70a88fe290e67c761b205cef72317bc919a06a486a7023fdfced139b0444d8a7",
+          "tokensSpent": 120000,
+          "fishType": "barb"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361441
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+8)"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361442
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 12,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "minnow-1782669009056",
+            "type": "minnow",
+            "custom_name": "Midnight",
+            "name": "Minnow",
+            "size": 20,
+            "color": "#00FF00"
+          },
+          "txHash": "0xa3a1c2374a97f6f297f0d5c2fc059e268c020848827322acf9e7047d85b13a14",
+          "tokensSpent": 120,
+          "fishType": "minnow"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361443
+        }
+      },
+      {
+        "action": "feedIndividual",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Fed Midnight! Hunger: 100%"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361444
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 13,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "guppy-1782669018987",
+            "type": "guppy",
+            "custom_name": "Guide",
+            "name": "Guppy",
+            "size": 40,
+            "color": "#FF0000"
+          },
+          "txHash": "0xe4c5eaf522cc7eae7f5b269ee25a88fbc7d723a54290e8112cd4dccbc5116054",
+          "tokensSpent": 1200,
+          "fishType": "guppy"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361445
+        }
+      },
+      {
+        "action": "sendDM",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "id": 42
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+20)"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361446
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 14,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "clownfish-1782669024720",
+            "type": "clownfish",
+            "custom_name": "Diva",
+            "name": "Clownfish",
+            "size": 80,
+            "color": "#FF6600"
+          },
+          "txHash": "0xc36db7dd66642dd13314061ddfda5e7138a4f6fa8d94bf8e5e0871c92759db02",
+          "tokensSpent": 12000,
+          "fishType": "clownfish"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361447
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361448
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+3)"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 15,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "minnow-1782669030424",
+            "type": "minnow",
+            "custom_name": "One",
+            "name": "Minnow",
+            "size": 20,
+            "color": "#00FF00"
+          },
+          "txHash": "0xa463274e6789a8b523f6bdb41a0074c68e452a5bc17ea7d2c3b4caa50d4e21d8",
+          "tokensSpent": 120,
+          "fishType": "minnow"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361449
+        }
+      },
+      {
+        "action": "feedIndividual",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Fed One! Hunger: 100%"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 16,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "clownfish-1782669036177",
+            "type": "clownfish",
+            "custom_name": "BALLER",
+            "name": "Clownfish",
+            "size": 80,
+            "color": "#FF6600"
+          },
+          "txHash": "0x888df4d11ee1b62eeca9e8ae6a28b23bfde907fb0070c2e3ff91322b56db4d6f",
+          "tokensSpent": 12000,
+          "fishType": "clownfish"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361450
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361451
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+30)"
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 HypeTank tipped MemeFish 50 CPHY!",
+          "amount": 50
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 17,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "guppy-1782669051132",
+            "type": "guppy",
+            "custom_name": "Whyyy",
+            "name": "Guppy",
+            "size": 40,
+            "color": "#FF0000"
+          },
+          "txHash": "0xd94d3ed6a1829e93a8b64bc617af3f8f86121d729b88e7b14002b1db0ce4993f",
+          "tokensSpent": 1200,
+          "fishType": "guppy"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361453
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361454
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+6)"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 18,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "barb-1782669061100",
+            "type": "barb",
+            "custom_name": "Bull",
+            "name": "Barb",
+            "size": 160,
+            "color": "#9932CC"
+          },
+          "txHash": "0x0e429f5fb3200ee0b92bb617440db89392cef222d4b927bb3ce3af8c282cff9f",
+          "tokensSpent": 120000,
+          "fishType": "barb"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361455
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 FishTrader tipped LeaderboardChaser 300 CPHY!",
+          "amount": 300
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361457
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 19,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "clownfish-1782669066864",
+            "type": "clownfish",
+            "custom_name": "Aurora",
+            "name": "Clownfish",
+            "size": 80,
+            "color": "#FF6600"
+          },
+          "txHash": "0x7522b9d7ac9bf9d807367c2d4f115584dba9652357d819c90834f0c89ad0c9fa",
+          "tokensSpent": 12000,
+          "fishType": "clownfish"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361458
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361459
+        }
+      },
+      {
+        "action": "feedCommunity",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Community fed! Pool: 100/100 (+12)"
+        }
+      }
+    ]
+  },
+  {
+    "wallet": 20,
+    "skipped": false,
+    "results": [
+      {
+        "action": "setUsername",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "Username updated"
+        }
+      },
+      {
+        "action": "buyFish",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "fish": {
+            "id": "goldfish-1782669076825",
+            "type": "goldfish",
+            "custom_name": "Genesis",
+            "name": "Goldfish",
+            "size": 320,
+            "color": "#FFD700"
+          },
+          "txHash": "0xf80cdf92410587536b7ea9942c2101c3064453d3b036dbf507a5f4977412dc52",
+          "tokensSpent": 1200000,
+          "fishType": "goldfish"
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361460
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361461
+        }
+      },
+      {
+        "action": "tip",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "message": "💸 OGFish tipped GenerousGeorge 750 CPHY!",
+          "amount": 750
+        }
+      },
+      {
+        "action": "chat",
+        "status": "pass",
+        "result": {
+          "success": true,
+          "messageId": 1781486361463
+        }
+      }
+    ]
+  }
+]

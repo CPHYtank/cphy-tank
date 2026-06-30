@@ -1,0 +1,34 @@
+# Sensitive files
+.env
+.env.local
+.env.production
+
+# Test files with private keys
+test/test-scenarios.json
+test-wallets.json
+faucet-claim-results.json
+
+# Backups
+backups/
+
+# Node modules
+node_modules/
+
+# Database
+database.sqlite
+*.db
+*.sqlite3
+
+# Logs
+*.log
+server.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

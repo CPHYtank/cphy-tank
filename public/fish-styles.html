@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPHY Fish Health States - 4 Visual Assets</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+        .fish-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .fish-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        .fish-card h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .fish-card canvas {
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 10px;
+        }
+        .state-healthy { color: #32CD32; }
+        .state-sluggish { color: #DAA520; }
+        .state-pale { color: #FFA07A; }
+        .state-ghost { color: #87CEEB; }
+    </style>
+</head>
+<body>
+    <h1>🐠 CPHY Fish Health States</h1>
+    <p class="subtitle">4 distinct visual assets</p>
+
+    <div class="fish-row" id="fishRow"></div>
+
+    <script>
+        const STATES = [
+            { name: 'Healthy', color: '#FFD700', class: 'state-healthy', desc: 'Bright, full color, fast swimming' },
+            { name: 'Sluggish', color: '#B8860B', class: 'state-sluggish', desc: 'Duller, slower swimming' },
+            { name: 'Pale', color: '#F5DEB3', class: 'state-pale', desc: 'Very faint, lost color, very slow' },
+            { name: 'Ghost', color: 'rgba(135, 206, 235, 0.6)', class: 'state-ghost', desc: 'Bubbly ghost, transparent, floats up/down' }
+        ];
+
+        function createCard(state) {
+            const card = document.createElement('div');
+            card.className = 'fish-card';
+            
+            const title = document.createElement('h3');
+            title.className = state.class;
+            title.textContent = state.name;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 150;
+            const ctx = canvas.getContext('2d');
+            
+            // Draw water background
+            const gradient = ctx.createLinearGradient(0, 0, 0, 150);
+            gradient.addColorStop(0, '#4682B4');
+            gradient.addColorStop(1, '#1E3A5F');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 200, 150);
+            
+            // Draw fish based on state
+            drawFish(ctx, state, 100, 75, 40);
+            
+            const desc = document.createElement('p');
+            desc.style.fontSize = '0.85rem';
+            desc.style.opacity = '0.8';
+            desc.textContent = state.desc;
+            
+            card.appendChild(title);
+            card.appendChild(canvas);
+            card.appendChild(desc);
+            
+            return card;
+        }
+
+        function drawFish(ctx, state, x, y, size) {
+            ctx.save();
+            ctx.translate(x, y);
+            
+            switch(state.name) {
+                case 'Healthy': drawHealthyFish(ctx, size); break;
+                case 'Sluggish': drawSluggishFish(ctx, size); break;
+                case 'Pale': drawPaleFish(ctx, size); break;
+                case 'Ghost': drawGhostFish(ctx, size); break;
+            }
+            
+            ctx.restore();
+        }
+
+        function drawHealthyFish(ctx, size) {
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = '#FFD700';
+            
+            // Tail
+            ctx.beginPath();
+            ctx.moveTo(-size * 0.8, 0);
+            ctx.lineTo(-size * 1.5, -size * 0.4);
+            ctx.lineTo(-size * 1.3, 0);
+            ctx.lineTo(-size * 1.5, size * 0.4);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Body
+            ctx.beginPath();
+            ctx.ellipse(0, 0, size, size * 0.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Highlight
+            ctx.fillStyle = 'rgba(255,255,255,0.3)';
+            ctx.beginPath();
+            ctx.ellipse(-size * 0.2, -size * 0.15, size * 0.6, size * 0.25, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Eye
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(size * 0.5, -size * 0.15, size * 0.18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(size * 0.55, -size * 0.15, size * 0.08, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Mouth
+            ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(size * 0.7, size * 0.05, size * 0.1, 0, Math.PI * 0.5);
+            ctx.stroke();
+        }
+
+        function drawSluggishFish(ctx, size) {
+            ctx.globalAlpha = 0.85;
+            ctx.fillStyle = '#B8860B';
+            
+            // Tail
+            ctx.beginPath();
+            ctx.moveTo(-size * 0.8, 0);
+            ctx.lineTo(-size * 1.5, -size * 0.4);
+            ctx.lineTo(-size * 1.3, 0);
+            ctx.lineTo(-size * 1.5, size * 0.4);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Body
+            ctx.beginPath();
+            ctx.ellipse(0, 0, size, size * 0.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Dull eye
+            ctx.fillStyle = '#FFF8DC';
+            ctx.beginPath();
+            ctx.arc(size * 0.5, -size * 0.15, size * 0.18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#8B7355';
+            ctx.beginPath();
+            ctx.arc(size * 0.55, -size * 0.15, size * 0.08, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Droopy mouth
+            ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(size * 0.7, size * 0.08, size * 0.1, 0.5, Math.PI);
+            ctx.stroke();
+            
+            // Dull overlay
+            ctx.fillStyle = 'rgba(139,69,19,0.15)';
+            ctx.fillRect(-size * 1.5, -size, size * 3, size * 2);
+        }
+
+        function drawPaleFish(ctx, size) {
+            ctx.globalAlpha = 0.5;
+            ctx.fillStyle = '#F5F5DC';
+            
+            // Tail
+            ctx.beginPath();
+            ctx.moveTo(-size * 0.8, 0);
+            ctx.lineTo(-size * 1.5, -size * 0.4);
+            ctx.lineTo(-size * 1.3, 0);
+            ctx.lineTo(-size * 1.5, size * 0.4);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Body
+            ctx.beginPath();
+            ctx.ellipse(0, 0, size * 0.9, size * 0.45, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Faint eye
+            ctx.fillStyle = '#FFE4E1';
+            ctx.beginPath();
+            ctx.arc(size * 0.45, -size * 0.15, size * 0.15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#CD853F';
+            ctx.beginPath();
+            ctx.arc(size * 0.5, -size * 0.15, size * 0.06, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Pale overlay
+            ctx.fillStyle = 'rgba(200,200,200,0.3)';
+            ctx.fillRect(-size * 1.5, -size, size * 3, size * 2);
+        }
+
+        function drawGhostFish(ctx, size) {
+            ctx.globalAlpha = 0.4;
+            ctx.shadowColor = '#87CEEB';
+            ctx.shadowBlur = 20;
+            
+            // Body
+            ctx.fillStyle = 'rgba(135, 206, 235, 0.3)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, size * 0.8, size * 0.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Wispy tail
+            ctx.fillStyle = 'rgba(135, 206, 235, 0.2)';
+            ctx.beginPath();
+            ctx.moveTo(-size * 0.7, 0);
+            ctx.quadraticCurveTo(-size * 1.2, -size * 0.3, -size * 1.0, 0);
+            ctx.quadraticCurveTo(-size * 1.2, size * 0.3, -size * 0.7, 0);
+            ctx.fill();
+            
+            // Glowing eyes
+            ctx.fillStyle = 'rgba(0, 255, 255, 0.8)';
+            ctx.beginPath();
+            ctx.arc(size * 0.4, -size * 0.15, size * 0.12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(size * 0.6, -size * 0.15, size * 0.12, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Ghost mouth
+            ctx.fillStyle = 'rgba(0, 255, 255, 0.6)';
+            ctx.beginPath();
+            ctx.arc(size * 0.5, size * 0.1, size * 0.06, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.shadowBlur = 0;
+        }
+
+        // Build the page
+        const row = document.getElementById('fishRow');
+        STATES.forEach(state => {
+            row.appendChild(createCard(state));
+        });
+    </script>
+</body>
+</html>

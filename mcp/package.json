@@ -1,0 +1,16 @@
+{
+  "name": "cphy-tank-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for CPHY Tank - AI agent integration",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --dev"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "keywords": ["mcp", "ai-agent", "cphy", "tank"],
+  "license": "MIT"
+}

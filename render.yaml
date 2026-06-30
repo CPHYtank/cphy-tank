@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cphy-tank-staging
+    env: docker
+    plan: free
+    healthCheckPath: /api/tank
+    envVars:
+      - key: NODE_ENV
+        value: staging
+      - key: TREASURY_WALLET
+        value: 0x8cF0deeB7F4AA0254343650dD4854A4b97B53DA3
+    disk:
+      name: tank-data
+      mountPath: /app/server/data
+      sizeGB: 1

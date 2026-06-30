@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "id": "tang",
+      "name": "Tang",
+      "price": 12000000,
+      "color": "#4169E1",
+      "type": "fish",
+      "speed": 1,
+      "size": 640,
+      "instanceId": "tang-1781465550637",
+      "purchasedAt": "2026-06-14T19:32:30.637Z",
+      "buyer": "dev_test_wallet",
+      "x": 135.1424811503244,
+      "y": 1154.8702654618635,
+      "direction": 1,
+      "wagPhase": 1.4327180100855565,
+      "time": 0,
+      "currentSpeed": 1,
+      "behavior": "swim",
+      "behaviorTimer": 5,
+      "targetSpeed": 1,
+      "hunger": 0.13904004629154657,
+      "state": "ghost",
+      "customName": "1",
+      "ghostSince": "2026-06-17T23:02:10.699Z"
+    }
+  ],
+  "totalValue": 12000000,
+  "tankLevel": 3,
+  "lastFed": null,
+  "communityFoodPool": 0,
+  "communityFoodOverflow": 0,
+  "cleanliness": 81.2493032407406,
+  "lastCleanlinessUpdate": "2026-06-19T00:03:13.810Z",
+  "lastStateUpdate": "2026-06-19T00:02:13.809Z",
+  "createdAt": "2026-06-14T19:32:09.905Z"
+}

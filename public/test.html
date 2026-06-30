@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPHY Tank — AI Agent Test Harness</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #001a33;
+            color: #e6f3ff;
+            padding: 20px;
+        }
+        h1 { color: #00d4ff; margin-bottom: 10px; }
+        .subtitle { color: #7ab8d9; margin-bottom: 30px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .panel {
+            background: #0a2a4a;
+            border: 2px solid #1a5a8a;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .panel h2 {
+            color: #00d4ff;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #1a5a8a;
+            padding-bottom: 8px;
+        }
+        .btn {
+            background: #1a7ab8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            margin: 4px;
+            font-size: 0.85rem;
+        }
+        .btn:hover { background: #2a9ad8; }
+        .btn.success { background: #2ecc71; }
+        .btn.danger { background: #e74c3c; }
+        .btn.warning { background: #f39c12; }
+        .result {
+            margin-top: 12px;
+            padding: 10px;
+            background: #001225;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #00ff00;
+            min-height: 60px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .status-bar {
+            background: #0a2a4a;
+            border: 2px solid #1a5a8a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .status-item { text-align: center; }
+        .status-value { font-size: 1.4rem; font-weight: 900; color: #00d4ff; }
+        .status-label { font-size: 0.75rem; color: #7ab8d9; }
+        .input {
+            background: #001225;
+            border: 2px solid #1a5a8a;
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 4px;
+            width: 120px;
+        }
+        .api-key-section {
+            background: #0a2a4a;
+            border: 2px solid #1a5a8a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 CPHY Tank — AI Agent Test Harness</h1>
+    <p class="subtitle">No wallet required. Test all features via Agent API.</p>
+
+    <div class="api-key-section">
+        <h2>🔑 API Key</h2>
+        <input type="text" id="apiKey" class="input" placeholder="Agent API Key" value="argyle-dev-key-2026" style="width: 250px;">
+        <button class="btn" onclick="loadHealth()">Check Health</button>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+        <div class="status-item">
+            <div class="status-value" id="statusTankLevel">-</div>
+            <div class="status-label">Tank Level</div>
+        </div>
+        <div class="status-item">
+            <div class="status-value" id="statusFishCount">-</div>
+            <div class="status-label">Fish</div>
+        </div>
+        <div class="status-item">
+            <div class="status-value" id="statusCleanliness">-</div>
+            <div class="status-label">Cleanliness</div>
+        </div>
+        <div class="status-item">
+            <div class="status-value" id="statusMessages">-</div>
+            <div class="status-label">Messages</div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="panel">
+            <h2>🐟 Fish Management</h2>
+            <button class="btn" onclick="agentBuy('minnow', 'TestMinnow')">Buy Minnow</button>
+            <button class="btn" onclick="agentBuy('guppy', 'TestGuppy')">Buy Guppy</button>
+            <button class="btn" onclick="agentBuy('tang', 'TestTang')">Buy Tang</button>
+            <button class="btn warning" onclick="agentSetState('healthy')">Healthy</button>
+            <button class="btn warning" onclick="agentSetState('sluggish')">Sluggish</button>
+            <button class="btn warning" onclick="agentSetState('pale')">Pale</button>
+            <button class="btn warning" onclick="agentSetState('ghost')">Ghost</button>
+            <button class="btn danger" onclick="agentRemoveAll()">Remove All</button>
+            <button class="btn success" onclick="agentHealAll()">Heal All</button>
+            <div class="result" id="fishResult">Click a button to test...</div>
+        </div>
+
+        <div class="panel">
+            <h2>🏗️ Tank Control</h2>
+            <button class="btn" onclick="agentUpgrade()">Upgrade Tank</button>
+            <button class="btn" onclick="agentDowngrade()">Downgrade Tank</button>
+            <button class="btn" onclick="agentSetCleanliness(100)">Clean: 100%</button>
+            <button class="btn" onclick="agentSetCleanliness(50)">Clean: 50%</button>
+            <button class="btn" onclick="agentSetCleanliness(0)">Dirty: 0%</button>
+            <button class="btn danger" onclick="agentReset()">Reset All</button>
+            <div class="result" id="tankResult">Click a button to test...</div>
+        </div>
+
+        <div class="panel">
+            <h2>💬 Chat</h2>
+            <input type="text" id="chatUser" class="input" placeholder="User" value="agent_test">
+            <input type="text" id="chatMessage" class="input" placeholder="Message" style="width: 200px;">
+            <button class="btn" onclick="agentChat()">Send</button>
+            <button class="btn danger" onclick="agentClearChat()">Clear All</button>
+            <div class="result" id="chatResult">Click a button to test...</div>
+        </div>
+
+        <div class="panel">
+            <h2>🎉 Events</h2>
+            <button class="btn" onclick="agentTriggerEvent('krill_bloom')">Krill Bloom</button>
+            <button class="btn" onclick="agentTriggerEvent('rainbow')">Rainbow</button>
+            <button class="btn" onclick="agentTriggerEvent('double_feeding')">Double Feed</button>
+            <button class="btn" onclick="agentTriggerEvent('cleaning_boost')">Clean Boost</button>
+            <button class="btn" onclick="agentTriggerEvent('treasure')">Treasure</button>
+            <div class="result" id="eventResult">Click a button to test...</div>
+        </div>
+
+        <div class="panel">
+            <h2>🔄 Full Test Suite</h2>
+            <button class="btn success" onclick="runFullTest()">Run All Tests</button>
+            <div class="result" id="testResult">Click Run All Tests to execute full suite...</div>
+        </div>
+    </div>
+
+    <script src="agent-sdk.js"></script>
+    <script>
+        const API_BASE = window.location.origin + '/api/agent';
+        const apiKey = () => document.getElementById('apiKey').value;
+
+        async function apiPost(endpoint, body) {
+            const res = await fetch(API_BASE + endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-agent-api-key': apiKey()
+                },
+                body: JSON.stringify(body)
+            });
+            return res.json();
+        }
+
+        async function apiGet(endpoint) {
+            const res = await fetch(API_BASE + endpoint, {
+                headers: { 'x-agent-api-key': apiKey() }
+            });
+            return res.json();
+        }
+
+        async function loadHealth() {
+            const data = await apiGet('/health');
+            document.getElementById('statusTankLevel').textContent = data.tank?.level || '-';
+            document.getElementById('statusFishCount').textContent = data.tank?.fishCount || '-';
+            document.getElementById('statusCleanliness').textContent = Math.round(data.tank?.cleanliness || 0) + '%';
+            document.getElementById('statusMessages').textContent = data.tank?.messageCount || '-';
+        }
+
+        async function agentBuy(itemId, name) {
+            const data = await apiPost('/buy', { itemId, buyer: 'agent_test', fishName: name });
+            document.getElementById('fishResult').textContent = JSON.stringify(data, null, 2);
+            loadHealth();
+        }
+
+        async function agentSetState(state) {
+            const data = await apiPost('/set-fish-state', { state });
+            document.getElementById('fishResult').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function agentRemoveAll() {
+            const data = await apiPost('/remove-all-fish', {});
+            document.getElementById('fishResult').textContent = JSON.stringify(data, null, 2);
+            loadHealth();
+        }
+
+        async function agentHealAll() {
+            const data = await apiPost('/heal-all', {});
+            document.getElementById('fishResult').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function agentUpgrade() {
+            const data = await apiPost('/upgrade', {});
+            document.getElementById('tankResult').textContent = JSON.stringify(data, null, 2);
+            loadHealth();
+        }
+
+        async function agentDowngrade() {
+            const data = await apiPost('/downgrade', {});
+            document.getElementById('tankResult').textContent = JSON.stringify(data, null, 2);
+            loadHealth();
+        }
+
+        async function agentSetCleanliness(val) {
+            const data = await apiPost('/set-cleanliness', { cleanliness: val });
+            document.getElementById('tankResult').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function agentReset() {
+            const data = await apiPost('/reset', {});
+            document.getElementById('tankResult').textContent = JSON.stringify(data, null, 2);
+            loadHealth();
+        }
+
+        async function agentChat() {
+            const user = document.getElementById('chatUser').value;
+            const msg = document.getElementById('chatMessage').value;
+            const data = await apiPost('/chat', { user, message: msg });
+            document.getElementById('chatResult').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function agentClearChat() {
+            const data = await apiPost('/clear-chat', {});
+            document.getElementById('chatResult').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function agentTriggerEvent(type) {
+            const data = await apiPost('/trigger-event', { eventType: type });
+            document.getElementById('eventResult').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function runFullTest() {
+            const out = document.getElementById('testResult');
+            out.textContent = 'Running full test suite...\n';
+            
+            const tests = [
+                { name: 'Reset tank', fn: () => apiPost('/reset', {}) },
+                { name: 'Remove all fish', fn: () => apiPost('/remove-all-fish', {}) },
+                { name: 'Buy minnow', fn: () => apiPost('/buy', { itemId: 'minnow', buyer: 'agent_test', fishName: 'Test1' }) },
+                { name: 'Buy guppy (upgrade)', fn: () => apiPost('/buy', { itemId: 'guppy', buyer: 'agent_test', fishName: 'Test2' }) },
+                { name: 'Upgrade tank', fn: () => apiPost('/upgrade', {}) },
+                { name: 'Set fish ghost', fn: () => apiPost('/set-fish-state', { state: 'ghost' }) },
+                { name: 'Heal all', fn: () => apiPost('/heal-all', {}) },
+                { name: 'Set cleanliness 50%', fn: () => apiPost('/set-cleanliness', { cleanliness: 50 }) },
+                { name: 'Trigger event', fn: () => apiPost('/trigger-event', { eventType: 'rainbow' }) },
+                { name: 'Send chat', fn: () => apiPost('/chat', { user: 'agent_test', message: 'Hello from test suite!' }) },
+                { name: 'Get state', fn: () => apiGet('/state') }
+            ];
+            
+            for (const test of tests) {
+                try {
+                    const result = await test.fn();
+                    const status = result.success || result.status === 'ok' ? '✅' : '❌';
+                    out.textContent += `${status} ${test.name}\n`;
+                } catch (err) {
+                    out.textContent += `❌ ${test.name}: ${err.message}\n`;
+                }
+            }
+            
+            out.textContent += '\nTest suite complete!';
+            loadHealth();
+        }
+
+        // Load health on page load
+        loadHealth();
+    </script>
+</body>
+</html>

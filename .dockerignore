@@ -1,0 +1,8 @@
+node_modules
+server/node_modules
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+backups
+coverage
+.DS_Store

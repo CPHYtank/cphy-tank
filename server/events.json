@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "id": "launch-party",
+      "name": "Launch Party",
+      "description": "Claim your exclusive Launch Party badge!",
+      "bannerColor": "treasure",
+      "collectibleId": "launch_party",
+      "collectibleName": "Launch Party",
+      "collectibleDescription": "You were there at the beginning",
+      "collectibleType": "event",
+      "startDate": "2026-06-14T00:00:00Z",
+      "endDate": "2026-06-30T23:59:59Z"
+    }
+  ]
+}

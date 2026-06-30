@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  cphy-tank:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=staging
+      - PORT=3000
+      - TREASURY_WALLET=${TREASURY_WALLET:-0x0000000000000000000000000000000000000000}
+    volumes:
+      - tank-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  tank-data:

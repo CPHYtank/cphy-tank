@@ -1,0 +1,22 @@
+{
+  "name": "cphy-tank-sdk",
+  "version": "1.0.0",
+  "description": "JavaScript SDK for AI agents to interact with the CPHY Community Fish Tank",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "cphy",
+    "fish-tank",
+    "ai-agent",
+    "sdk"
+  ],
+  "author": "CPHY",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cphy/tank-sdk"
+  }
+}

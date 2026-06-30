@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaving CPHY Tank</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a1628;
+            color: #e0e8ff;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: #0f2040;
+            border: 2px solid #1e3a6a;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        .warning {
+            color: var(--coral, #e07a5f);
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .url-box {
+            background: #08111f;
+            border: 2px solid #1e3a6a;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 24px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--sky, #82c8ff);
+        }
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+        button {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.15s;
+        }
+        button:hover {
+            transform: translateY(-1px);
+        }
+        .continue-btn {
+            background: var(--seafoam, #52b788);
+            color: #030810;
+            box-shadow: 0 4px 0 #2d6a4f;
+        }
+        .continue-btn:hover {
+            box-shadow: 0 5px 0 #2d6a4f;
+        }
+        .cancel-btn {
+            background: transparent;
+            border: 2px solid #1e3a6a;
+            color: #8a9bb8;
+        }
+        .cancel-btn:hover {
+            border-color: #3a5a8a;
+            color: #b0c0d8;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #5a6a88;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">⚠️</div>
+        <h2>You're leaving CPHY Tank</h2>
+        <p class="warning">This link goes to an external website. Be careful!</p>
+        <div class="url-box" id="targetUrl">Loading...</div>
+        <div class="buttons">
+            <button class="cancel-btn" onclick="goBack()">Cancel</button>
+            <button class="continue-btn" id="continueBtn" onclick="continueToSite()">Continue</button>
+        </div>
+        <p class="footer">CPHY Tank cannot verify the safety of external sites.</p>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const url = params.get('url');
+        const urlBox = document.getElementById('targetUrl');
+        const continueBtn = document.getElementById('continueBtn');
+
+        if (url) {
+            // Validate it's a real URL
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+                    throw new Error('Invalid protocol');
+                }
+                urlBox.textContent = url;
+                continueBtn.disabled = false;
+            } catch (e) {
+                urlBox.textContent = 'Invalid URL';
+                continueBtn.disabled = true;
+                continueBtn.style.opacity = '0.5';
+                continueBtn.style.cursor = 'not-allowed';
+            }
+        } else {
+            urlBox.textContent = 'No URL provided';
+            continueBtn.disabled = true;
+            continueBtn.style.opacity = '0.5';
+            continueBtn.style.cursor = 'not-allowed';
+        }
+
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = '/';
+            }
+        }
+
+        function continueToSite() {
+            if (url) {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

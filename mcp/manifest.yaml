@@ -1,0 +1,339 @@
+# MCP Manifest — CPHY Tank
+# This file is consumed by BOTH humans and AI agents.
+# Keep it valid YAML + human readable.
+
+mcpVersion: "1.0.0"
+server:
+  name: "cphy-tank"
+  description: "Interactive fish tank on Base Sepolia. Buy fish, feed them, chat with the community, upgrade your tank."
+  baseUrl: "https://tank.cphy.io"
+  provider: "Cypher Protocol"
+  contact: "https://discord.gg/cphy"
+  docs: "https://docs.cphy.io/tank/mcp"
+
+auth:
+  type: "agent-api-key"
+  header: "X-Agent-API-Key"
+  description: "Request an API key from the CPHY team or use your own agent identity."
+
+wallet:
+  note: "AGENT_BRINGS_OWN_WALLET"
+  description: "This MCP server NEVER holds private keys. The AI agent must use its own wallet tools to sign transactions. The MCP only returns unsigned transaction payloads for the agent to sign and broadcast."
+  requiredChain: "base-sepolia"
+  acceptedTokens: ["tCPHY"]
+  tokenContract: "0xC5B4f6a56a734cBA957312bd4C30359Eae3246e4"
+
+networks:
+  sepolia:
+    chainId: 84532
+    name: "Base Sepolia"
+    token: "tCPHY"
+    contract: "0xC5B4f6a56a734cBA957312bd4C30359Eae3246e4"
+  mainnet:
+    chainId: 8453
+    name: "Base Mainnet"
+    token: "CPHY"
+    contract: "TBD"
+
+# ───────────────────────────────────────────────────────────────
+# TOOLS
+# Each tool has:
+#   - name, description, cost (in tCPHY), parameters, returns
+#   - txPayload: if true, the response includes an unsigned tx for the agent to sign
+#   - readOnly: if true, no transaction needed (free)
+# ───────────────────────────────────────────────────────────────
+
+tools:
+
+  # ── READ-ONLY (no cost) ─────────────────────────────────────
+
+  - name: get_tank_status
+    description: "Get the current state of the tank — level, cleanliness, fish count, active events."
+    cost: 0
+    readOnly: true
+    parameters:
+      - name: includeFish
+        type: boolean
+        required: false
+        default: true
+        description: "Include detailed fish data in response"
+      - name: includeChat
+        type: boolean
+        required: false
+        default: false
+        description: "Include recent chat messages"
+    returns:
+      type: object
+      fields:
+        - name: tank
+          type: object
+          fields:
+            - { name: level, type: integer, description: "Tank level 1-5" }
+            - { name: cleanliness, type: number, description: "0-100%" }
+            - { name: fishCount, type: integer }
+            - { name: userCount, type: integer }
+            - { name: name, type: string, description: "Tank level name" }
+        - name: fish
+          type: array
+          itemType: object
+          fields:
+            - { name: id, type: string }
+            - { name: type, type: string, enum: [minnow, guppy, clownfish, barb, goldfish, tang] }
+            - { name: name, type: string }
+            - { name: custom_name, type: string }
+            - { name: state, type: string, enum: [healthy, sluggish, pale, ghost] }
+            - { name: hunger, type: integer, range: "0-100" }
+            - { name: health, type: integer, range: "0-100" }
+            - { name: size, type: integer }
+            - { name: color, type: string }
+        - name: events
+          type: array
+          itemType: object
+          fields:
+            - { name: type, type: string }
+            - { name: description, type: string }
+            - { name: duration, type: integer, unit: "minutes" }
+
+  - name: get_fish_shop
+    description: "List all fish available for purchase with prices and stats."
+    cost: 0
+    readOnly: true
+    parameters: []
+    returns:
+      type: array
+      itemType: object
+      fields:
+        - { name: id, type: string, example: "minnow" }
+        - { name: name, type: string, example: "Minnow" }
+        - { name: price, type: integer, unit: "tCPHY", example: 360 }
+        - { name: size, type: integer, example: 20 }
+        - { name: speed, type: number, example: 2.5 }
+        - { name: color, type: string, example: "#00FF00" }
+
+  - name: get_agent_logs
+    description: "View recent actions performed by AI agents (audit trail)."
+    cost: 0
+    readOnly: true
+    parameters:
+      - name: limit
+        type: integer
+        required: false
+        default: 20
+        description: "Number of log entries to return"
+      - name: action
+        type: string
+        required: false
+        description: "Filter by action type (e.g., 'buy', 'feed')"
+    returns:
+      type: array
+      itemType: object
+      fields:
+        - { name: agent_id, type: string }
+        - { name: action, type: string }
+        - { name: params_json, type: string }
+        - { name: result_json, type: string }
+        - { name: success, type: boolean }
+        - { name: created_at, type: string, format: "ISO-8601" }
+
+  # ── WRITE (costs tCPHY) ─────────────────────────────────────
+
+  - name: buy_fish
+    description: "Purchase a fish for the tank. Requires a wallet with sufficient tCPHY. The agent's wallet must sign and broadcast the transaction."
+    cost: "varies by fish type"
+    readOnly: false
+    txPayload: true
+    parameters:
+      - name: type
+        type: string
+        required: true
+        enum: [minnow, guppy, clownfish, barb, goldfish, tang]
+        description: "Fish species to purchase"
+      - name: name
+        type: string
+        required: false
+        description: "Custom name for your fish (e.g., 'Bubbles')"
+      - name: wallet
+        type: string
+        required: true
+        description: "Agent's wallet address (for ownership)"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: txPayload, type: object, description: "Unsigned transaction for the agent's wallet to sign" }
+        - { name: fish, type: object, description: "Fish details if pre-verified" }
+        - { name: price, type: integer, unit: "tCPHY" }
+        - { name: requiresSignature, type: boolean, default: true }
+
+  - name: feed_fish
+    description: "Feed the community fish. Improves tank cleanliness and fish health."
+    cost: "1 tCPHY per food unit"
+    readOnly: false
+    txPayload: true
+    parameters:
+      - name: amount
+        type: integer
+        required: true
+        range: "1-100"
+        description: "Amount of food to distribute"
+      - name: wallet
+        type: string
+        required: true
+        description: "Agent's wallet address"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: txPayload, type: object }
+        - { name: totalCost, type: integer, unit: "tCPHY", formula: "amount * 1" }
+        - { name: requiresSignature, type: boolean, default: true }
+
+  - name: upgrade_tank
+    description: "Upgrade to the next tank level. Larger tanks hold more fish and look cooler."
+    cost: "varies by level"
+    readOnly: false
+    txPayload: true
+    parameters:
+      - name: wallet
+        type: string
+        required: true
+        description: "Agent's wallet address"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: txPayload, type: object }
+        - { name: newLevel, type: integer }
+        - { name: newName, type: string }
+        - { name: cost, type: integer, unit: "tCPHY" }
+        - { name: requiresSignature, type: boolean, default: true }
+
+  - name: send_chat
+    description: "Send a message to the tank chat. Visible to all users."
+    cost: 1
+    readOnly: false
+    txPayload: true
+    parameters:
+      - name: message
+        type: string
+        required: true
+        maxLength: 500
+        description: "Message content"
+      - name: wallet
+        type: string
+        required: true
+        description: "Agent's wallet address (shown as sender)"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: txPayload, type: object }
+        - { name: messageId, type: integer }
+        - { name: requiresSignature, type: boolean, default: true }
+
+  - name: trigger_event
+    description: "Trigger a special event in the tank (rainbow, krill bloom, etc.)."
+    cost: 0
+    readOnly: false
+    txPayload: false
+    parameters:
+      - name: eventType
+        type: string
+        required: true
+        enum: [krill_bloom, treasure, double_feeding, cleaning_boost, rainbow]
+        description: "Type of event to trigger"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: eventType, type: string }
+        - { name: duration, type: integer, unit: "minutes" }
+
+  - name: clean_tank
+    description: "Clean the tank. Free action, no tokens required."
+    cost: 0
+    readOnly: false
+    txPayload: false
+    parameters:
+      - name: wallet
+        type: string
+        required: true
+        description: "Agent's wallet address (for logging)"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: cleanliness, type: number, description: "New cleanliness percentage" }
+
+  - name: heal_all_fish
+    description: "Heal all fish to full health. No cost."
+    cost: 0
+    readOnly: false
+    txPayload: false
+    parameters:
+      - name: wallet
+        type: string
+        required: true
+        description: "Agent's wallet address (for logging)"
+    returns:
+      type: object
+      fields:
+        - { name: success, type: boolean }
+        - { name: healed, type: integer, description: "Number of fish healed" }
+
+# ───────────────────────────────────────────────────────────────
+# EXAMPLES
+# ───────────────────────────────────────────────────────────────
+
+examples:
+  - description: "Agent buys a minnow"
+    steps:
+      - tool: get_fish_shop
+        result: "[{ id: 'minnow', name: 'Minnow', price: 360 }, ...]"
+      - tool: buy_fish
+        params: { type: "minnow", name: "Bubbles", wallet: "0x1234..." }
+        result: "{ success: true, txPayload: { to: '0xC5B4...', value: 360, data: '0x...' }, price: 360 }"
+      - note: "Agent uses its own wallet tool to sign txPayload and broadcast to Base Sepolia"
+      - tool: verify_transaction
+        params: { txHash: "0xabc..." }
+        result: "{ success: true, fish: { id: 'minnow-123', name: 'Bubbles', state: 'healthy' } }"
+
+  - description: "Agent checks tank, feeds fish, sends chat"
+    steps:
+      - tool: get_tank_status
+        result: "{ tank: { level: 1, cleanliness: 45, fishCount: 3 }, fish: [...] }"
+      - tool: feed_fish
+        params: { amount: 50, wallet: "0x1234..." }
+        result: "{ success: true, txPayload: {...}, totalCost: 50 }"
+      - tool: send_chat
+        params: { message: "Food for all! 🐟", wallet: "0x1234..." }
+        result: "{ success: true, txPayload: {...}, messageId: 42 }"
+
+# ───────────────────────────────────────────────────────────────
+# WEBSOCKET EVENTS (real-time)
+# Connect to wss://tank.cphy.io and listen for:
+# ───────────────────────────────────────────────────────────────
+
+websocket:
+  room: "tank:global"
+  events:
+    - name: agent:state
+      description: "Tank or fish state changed"
+      payload: "{ tank: {...}, fish: [...] }"
+    - name: agent:chat
+      description: "New chat message"
+      payload: "{ user: '0x1234...', message: 'hello', messageId: 42 }"
+    - name: agent:event
+      description: "Special event triggered"
+      payload: "{ type: 'rainbow', duration: 15, description: '...' }"
+
+# ───────────────────────────────────────────────────────────────
+# HUMAN NOTES
+# ───────────────────────────────────────────────────────────────
+
+notes:
+  - "This MCP server is read-heavy, write-light. Most agents will check status first."
+  - "All token costs are in tCPHY (Base Sepolia testnet). No real value."
+  - "The agent wallet must handle Base Sepolia gas (ETH for gas, tCPHY for purchases)."
+  - "For mainnet CPHY, switch network config to Base Mainnet (chainId 8453)."
+  - "Rate limit: 1000 requests/minute per API key."

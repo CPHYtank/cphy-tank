@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>CPHY Community Fish Tank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?nocache=133">
+</head>
+<body>
+
+    <div class="status-bar" id="statusBar" data-testid="status-bar">
+        <div class="status-bar-left">
+            <button id="viewCycleBtn" class="view-cycle-btn">🖥️ View: Default</button>
+        </div>
+        <div class="status-bar-stats">
+        <div class="status-section" data-testid="status-hodls">
+            <span class="status-label">HODLs</span>
+            <span class="status-value" id="hodlCount" data-testid="hodl-count">0</span>
+        </div>
+        <div class="status-section" data-testid="status-tvl">
+            <span class="status-label">TVL</span>
+            <span class="status-value" id="tvlValue" data-testid="tvl-value">$0</span>
+        </div>
+        <div class="status-section" data-testid="status-cleanliness">
+            <span class="status-label">Cleanliness</span>
+            <span class="status-value" id="cleanlinessValue" data-testid="cleanliness-value">100%</span>
+        </div>
+        <div class="status-section" data-testid="status-food">
+            <span class="status-label">Food Bowl</span>
+            <span class="status-value" id="foodBowlValue" data-testid="food-bowl-value">0</span>
+        </div>
+        <div class="status-section tank-lvl-section" id="tankLvlSection" data-testid="status-tank-level">
+            <span class="status-label">Tank LVL</span>
+            <div class="tank-lvl-container">
+                <span class="status-value" id="tankLevelValue" data-testid="tank-level-value">1</span>
+                <div class="tank-lvl-fill" id="tankLvlFill"></div>
+            </div>
+            <div class="tank-lvl-popup" id="tankLvlPopup">
+                <span id="tankLvlProgress">0 / 5000</span>
+            </div>
+        </div>
+        <div class="status-section" data-testid="status-price">
+            <span class="status-label">CPHY</span>
+            <span class="status-value" id="cphyPriceValue" data-testid="cphy-price">--</span>
+        </div>
+        </div>
+    </div>
+
+    <!-- Onboarding Modal -->
+    <div id="onboardingModal" class="onboarding-modal" style="display:none;">
+        <div class="onboarding-content">
+            <h2>🐟 Welcome to CPHY Tank!</h2>
+            <p>Choose a username to enter the tank.</p>
+            <input type="text" id="onboardingUsername" placeholder="username" maxlength="20" autocomplete="off">
+            <div id="onboardingError" class="onboarding-error"></div>
+            <button id="onboardingSubmit" class="onboarding-btn">Enter the Tank</button>
+        </div>
+    </div>
+
+    <!-- Buy Fish Prompt Modal -->
+    <div id="buyFishPrompt" class="onboarding-modal" style="display:none;">
+        <div class="onboarding-content">
+            <h2>🐠 Get Your First Fish!</h2>
+            <p>Buy a fish to join the community.</p>
+            <button id="gotoShopBtn" class="onboarding-btn">Go to Shop</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p>Transaction pending...</p>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="main-grid">
+        <!-- Left Sidebar -->
+        <aside class="sidebar left-sidebar">
+            <div class="panel placeholder-panel">
+                <div class="panel-title">📊 Stats</div>
+                <div class="placeholder-content">
+                    <p>Coming soon</p>
+                </div>
+            </div>
+            
+            <div class="panel personal-bowl-panel">
+                <div class="panel-title">🐠 My Fish Bowl</div>
+                <div class="bowl-container">
+                    <canvas id="personalBowlCanvas" width="480" height="480"></canvas>
+                </div>
+                <div class="bowl-info" id="bowlInfo">
+                    <p>No fish yet</p>
+                </div>
+            </div>
+            
+            <div class="panel collectibles-panel" id="collectiblesPanel">
+                <div class="panel-title">🎯 Collectibles</div>
+                <div class="collectibles-grid" id="collectiblesGrid">
+                    <p class="empty-state">Connect wallet to see your badges</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Column -->
+        <main class="center-column">
+            <!-- Event Banner -->
+            <div id="eventBannerContainer"></div>
+            
+            <div class="tank-frame bearish" id="tankFrame">
+                <div class="tank-container" id="tankContainer">
+                    <div class="market-border" id="marketBorder"></div>
+                    <canvas id="tankCanvas" width="800" height="400"></canvas>
+                    <div class="tank-overlay">
+                        <div class="bubbles" id="bubbles"></div>
+                    <button class="share-tank-btn" id="shareTankBtn" onclick="shareTank()" title="Share your tank">📤 Share</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat (moved from right sidebar) -->
+            <div class="panel chat-panel">
+                <div class="panel-title">💬 Chat / Friends / DMs</div>
+                <div class="panel-tabs">
+                    <button class="panel-tab active" data-tab="chat" data-testid="tab-chat">Chat</button>
+                    <button class="panel-tab" data-tab="polls" data-testid="tab-polls">📊 Polls</button>
+                    <button class="panel-tab" data-tab="followed" data-testid="tab-followed">Followed</button>
+                    <button class="panel-tab" data-tab="friends" data-testid="tab-friends">Friends</button>
+                    <button class="panel-tab" data-tab="dms" data-testid="tab-dms">DMs</button>
+                    <button class="panel-tab" data-tab="profile" data-testid="tab-profile">Profile</button>
+                    <button class="panel-tab" data-tab="search" id="searchTabBtn" data-testid="tab-search">Search</button>
+                    <button class="panel-tab" data-tab="admin" id="adminTabBtn" style="display: none;">⚙️</button>
+                </div>
+                
+                <!-- Pinned Messages Banner -->
+                <div id="pinnedMessagesBanner" style="display: none;"></div>
+                
+                <!-- Followed Tab -->
+                <div class="panel-content" id="followedTab" style="display: none;">
+                    <div class="followed-header">
+                        <span>⭐ Followed Threads</span>
+                        <button class="btn-small" onclick="clearAllFollowed()">Clear All</button>
+                    </div>
+                    <div class="chat-messages-wrap">
+                        <div class="chat-messages" id="followedMessages">
+                            <p class="empty-state">No followed threads yet. Click ⭐ on any message to follow it.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-content active" id="chatTab">
+                    <div class="chat-messages-wrap">
+                        <div class="chat-messages" id="chatMessages"></div>
+                        <button id="scrollToBottomBtn" class="scroll-to-bottom-btn" onclick="scrollChatToBottom()" style="display:none;">↓ <span id="newMsgCount">0</span></button>
+                    </div>
+                </div>
+                
+                <!-- Polls Tab -->
+                <div class="panel-content" id="pollsTab" style="display: none;">
+                    <div class="chat-messages-wrap">
+                        <div class="chat-messages" id="pollMessages">
+                            <p class="empty-state">No polls yet. Create one with /poll!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shared chat input (visible in Chat and Followed tabs only) -->
+                <div class="chat-input-wrapper" id="chatInputWrapper">
+                    <div class="chat-toll-info" id="chatTollInfo">
+                        <span id="tollDisplay">1 Credit per message</span>
+                        <span id="chatCreditsLine">Chat Credits: 0</span>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type a message..." data-testid="chat-input" maxlength="500" autocomplete="off">
+                        <button id="chatSendBtn" data-testid="chat-send-btn">Send</button>
+                    </div>
+                    <!-- Command suggestions -->
+                    <div id="commandSuggestions" style="display: none;"></div>
+                </div>
+                
+                <div class="panel-content" id="friendsTab" style="display: none;">
+                    <div class="friends-header">
+                        <h4>My Friends</h4>
+                        <button id="addFriendBtn" class="btn-small" data-testid="add-friend-btn">+ Add</button>
+                    </div>
+                    <div class="friends-list" id="friendsListContainer">
+                        <p class="empty-state">No friends yet. Click + to add someone.</p>
+                    </div>
+                    <div class="pending-requests" id="pendingRequestsContainer" style="display: none;">
+                        <h5>Pending Requests</h5>
+                        <div id="pendingRequestsList"></div>
+                    </div>
+                </div>
+                
+                <div class="panel-content" id="dmsTab" style="display: none;">
+                    <div class="dm-container">
+                        <div class="dm-sidebar" id="dmSidebar">
+                            <div class="dm-header">
+                                <h4>💬 Direct Messages</h4>
+                                <button id="startDMBtn" class="btn-small btn-primary" data-testid="dm-new-btn" title="New conversation">+</button>
+                            </div>
+                            <div class="dm-list" id="dmList">
+                                <p class="empty-state">No conversations yet</p>
+                            </div>
+                        </div>
+                        <div class="dm-chat" id="dmChat">
+                            <div class="dm-chat-header">
+                                <button id="closeDMChat" class="btn-icon" title="Back to conversations">←</button>
+                                <span id="dmChatTitle">Conversation</span>
+                                <div class="dm-chat-actions">
+                                    <button id="dmProfileBtn" class="btn-icon" title="View profile">👤</button>
+                                </div>
+                            </div>
+                            <div class="dm-messages" id="dmMessages"></div>
+                            <div class="dm-input">
+                                <input type="text" id="dmInput" placeholder="Type a message..." maxlength="500">
+                                <button id="dmSendBtn" class="btn-primary" data-testid="dm-send-btn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Search Tab -->
+                <div class="panel-content" id="searchTab" style="display: none;">
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <input type="text" id="searchInput" placeholder="Search... (try: @user hello)" maxlength="100">
+                            <button id="searchBtn" data-testid="search-btn">🔍</button>
+                        </div>
+                        <div id="searchSuggestions" class="command-suggestions" style="display: none;"></div>
+                        <div id="searchResultCount" class="search-result-count" style="display:none;"></div>
+                        <div id="searchResults" class="search-results">
+                            <p class="empty-state">Type a search term or use @username</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Tab -->
+                <div class="panel-content" id="profileTab" style="display: none;">
+                    <div class="profile-container">
+                        <h3>👤 Your Profile</h3>
+                        <div class="profile-section">
+                            <label>Username</label>
+                            <div class="profile-username-row">
+                                <input type="text" id="profileUsernameInput" placeholder="Set a username..." maxlength="20">
+                                <button id="profileSaveUsername" class="btn-primary">Save</button>
+                            </div>
+                            <p class="profile-hint">3-20 chars, letters/numbers/underscores only</p>
+                        </div>
+                        <div class="profile-info">
+                            <div class="profile-row">
+                                <span class="profile-label">Wallet:</span>
+                                <span class="profile-value" id="profileWallet">-</span>
+                            </div>
+                            <div class="profile-row">
+                                <span class="profile-label">User #:</span>
+                                <span class="profile-value" id="profileUserNumber">-</span>
+                            </div>
+                            <div class="profile-row">
+                                <span class="profile-label">Joined:</span>
+                                <span class="profile-value" id="profileJoined">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Tab -->
+                <div class="panel-content" id="adminTab" style="display: none;">
+                    <div class="admin-container">
+                        <h3>⚙️ Admin Dashboard</h3>
+                        <div class="admin-stats" id="adminStats">
+                            <div class="stat-card"><span class="stat-value" id="adminUserCount">-</span><span class="stat-label">Users</span></div>
+                            <div class="stat-card"><span class="stat-value" id="adminMsgCount">-</span><span class="stat-label">Messages</span></div>
+                            <div class="stat-card"><span class="stat-value" id="adminFishCount">-</span><span class="stat-label">Fish</span></div>
+                            <div class="stat-card"><span class="stat-value" id="adminCphyLocked">-</span><span class="stat-label">CPHY Locked</span></div>
+                            <div class="stat-card"><span class="stat-value" id="adminTips">-</span><span class="stat-label">Tips</span></div>
+                            <div class="stat-card"><span class="stat-value" id="adminBanned">-</span><span class="stat-label">Banned</span></div>
+                        </div>
+                        <div class="admin-actions">
+                            <h4>Actions</h4>
+                            <div class="admin-form">
+                                <input type="text" id="adminTargetWallet" placeholder="Target wallet">
+                                <input type="text" id="adminBanReason" placeholder="Ban reason (optional)">
+                                <button id="adminBanBtn" class="btn-danger">Ban User</button>
+                                <button id="adminUnbanBtn" class="btn-secondary">Unban User</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar right-sidebar">
+            <!-- Leaderboard -->
+            <div class="panel leaderboard-panel">
+                <div class="panel-title">🏆 Leaderboard</div>
+                <div class="leaderboard-tabs">
+                    <button class="lb-tab active" data-lb="topSpenders">💰 Spenders</button>
+                    <button class="lb-tab" data-lb="survivors">🏆 Survivors</button>
+                    <button class="lb-tab" data-lb="topTippers">💸 Tippers</button>
+                </div>
+                <div class="leaderboard-table-container">
+                    <table class="leaderboard-table" id="leaderboardTable">
+                        <thead>
+                            <tr id="leaderboardHeader">
+                                <th data-sort="rank">#</th>
+                                <th data-sort="name">Name</th>
+                                <th data-sort="value" class="sortable">Value ↕</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Store (sidebar layout) -->
+            <div class="panel store-panel sidebar-store">
+                <div class="store-title">STORE</div>
+                <div class="sidebar-store-section">
+                    <div class="sidebar-store-label">Buy Fish</div>
+                    <div class="sidebar-store-buttons" id="fishStoreRow">
+                        <!-- Fish buttons injected by JS -->
+                    </div>
+                </div>
+                <div class="sidebar-store-section">
+                    <div class="sidebar-store-label">Feed</div>
+                    <div class="sidebar-store-buttons">
+                        <button class="store-btn feed-btn" data-amount="1" data-testid="feed-1">1</button>
+                        <button class="store-btn feed-btn" data-amount="10" data-testid="feed-10">10</button>
+                        <button class="store-btn feed-btn" data-amount="100" data-testid="feed-100">100</button>
+                        <button class="store-btn feed-btn" data-amount="1000" data-testid="feed-1k">1K</button>
+                    </div>
+                </div>
+                <div class="sidebar-store-section">
+                    <div class="sidebar-store-label">Upgrade Tank</div>
+                    <div class="sidebar-store-buttons">
+                        <button class="store-btn upgrade-btn" data-amount="10" data-testid="upgrade-10">10</button>
+                        <button class="store-btn upgrade-btn" data-amount="100" data-testid="upgrade-100">100</button>
+                        <button class="store-btn upgrade-btn" data-amount="1000" data-testid="upgrade-1k">1K</button>
+                        <button class="store-btn upgrade-btn" data-amount="10000" data-testid="upgrade-10k">10K</button>
+                    </div>
+                </div>
+                <div class="sidebar-store-section">
+                    <div class="sidebar-store-label">Chat Credits</div>
+                    <div class="sidebar-store-buttons">
+                        <button class="store-btn credit-btn" data-amount="100" data-testid="credits-100">100</button>
+                        <button class="store-btn credit-btn" data-amount="1000" data-testid="credits-1k">1K</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Tip Modal -->
+    <div id="tipModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center;">
+        <div style="background: #1a1a2e; padding: 30px; border-radius: 12px; max-width: 400px; width: 90%; border: 2px solid #333; text-align: center;">
+            <h2 style="color: white; margin-bottom: 15px;">💸 Send Tip</h2>
+            <p style="color: #888; margin-bottom: 20px;">To: <span id="tipRecipient" style="color: var(--coral); font-weight: 800;"></span></p>
+            <input type="number" id="tipAmount" placeholder="Amount (CPHY)" min="1" style="width: 100%; padding: 12px; margin-bottom: 15px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem; text-align: center;">
+            <p style="color: #666; font-size: 0.8rem; margin-bottom: 20px;">Minimum: 1 CPHY</p>
+            <div style="display: flex; gap: 10px;">
+                <button id="sendTipBtn" data-testid="send-tip-btn" style="flex: 1; padding: 12px; background: var(--coral); border: none; border-radius: 8px; color: white; font-weight: 800; cursor: pointer;">Send Tip</button>
+                <button id="cancelTipBtn" style="flex: 1; padding: 12px; background: transparent; border: 2px solid #444; border-radius: 8px; color: #888; font-weight: 800; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pin Modal -->
+    <div id="pinModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center;">
+        <div style="background: #1a1a2e; padding: 30px; border-radius: 12px; max-width: 420px; width: 90%; border: 2px solid #333; text-align: center;">
+            <h2 style="color: white; margin-bottom: 5px;">📌 Pin Message</h2>
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.85rem;">Choose a tier to highlight this message</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <button id="pinStandardBtn" style="padding: 16px; background: #0f2040; border: 2px solid var(--sky); border-radius: 10px; color: white; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 1rem;">📌 Standard Pin</div>
+                        <div style="font-size: 0.8rem; color: #888; margin-top: 2px;">100 CPHY • 24 hours</div>
+                    </div>
+                    <div style="font-weight: 800; color: var(--sky); font-size: 1.1rem;">100</div>
+                </button>
+                
+                <button id="pinPremiumBtn" style="padding: 16px; background: #0f2040; border: 2px solid var(--gold); border-radius: 10px; color: white; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 1rem;">⭐ Premium Pin</div>
+                        <div style="font-size: 0.8rem; color: #888; margin-top: 2px;">1000 CPHY • 7 days • Always shown first</div>
+                    </div>
+                    <div style="font-weight: 800; color: var(--gold); font-size: 1.1rem;">1000</div>
+                </button>
+            </div>
+            
+            <p id="pinMessagePreview" style="background: #0f2040; padding: 10px; border-radius: 8px; font-size: 0.8rem; color: #aaa; margin-bottom: 20px; max-height: 60px; overflow: hidden; text-overflow: ellipsis;"></p>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="cancelPinBtn" style="flex: 1; padding: 12px; background: transparent; border: 2px solid #444; border-radius: 8px; color: #888; font-weight: 800; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Poll Modal -->
+    <div id="pollModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center;">
+        <div style="background: #1a1a2e; padding: 30px; border-radius: 12px; max-width: 480px; width: 90%; border: 2px solid #333; text-align: center;">
+            <h2 style="color: white; margin-bottom: 5px;">📊 Create Poll</h2>
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.85rem;">Cost: 10 CPHY | Min 2 answers, Max 5</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <input type="text" id="pollQuestion" placeholder="Question" maxlength="200" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="pollOpt1" placeholder="Answer 1" maxlength="100" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="pollOpt2" placeholder="Answer 2" maxlength="100" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="pollOpt3" placeholder="Answer 3 (optional)" maxlength="100" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="pollOpt4" placeholder="Answer 4 (optional)" maxlength="100" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="pollOpt5" placeholder="Answer 5 (optional)" maxlength="100" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <select id="pollExpiry" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                    <option value="1h">Expires in 1 hour</option>
+                    <option value="6h">Expires in 6 hours</option>
+                    <option value="24h" selected>Expires in 24 hours</option>
+                    <option value="3d">Expires in 3 days</option>
+                    <option value="7d">Expires in 7 days</option>
+                    <option value="30d">Expires in 30 days</option>
+                </select>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="cancelPollBtn" style="flex: 1; padding: 12px; background: transparent; border: 2px solid #444; border-radius: 8px; color: #888; font-weight: 800; cursor: pointer;">Cancel</button>
+                <button id="createPollBtn" style="flex: 1; padding: 12px; background: var(--seafoam); border: none; border-radius: 8px; color: #030810; font-weight: 800; cursor: pointer;">Create Poll (10 CPHY)</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="badges-catalog.js?nocache=3"></script>
+    <script src="launch-prep-utils.js"></script>
+    <script src="app.js?nocache=202"></script>
+    <script src="toast.js?nocache=1"></script>
+    <script src="wallet.js?nocache=11"></script>
+    <script src="pin-modal.js?nocache=4"></script>
+    <script src="reply-system.js?nocache=13"></script>
+    <script src="followed-system.js?nocache=9"></script>
+    <script src="dev-mode.js?nocache=112"></script>
+    
+    <!-- Style Modal -->
+    <div id="styleModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center;">
+        <div style="background: #1a1a2e; padding: 30px; border-radius: 12px; max-width: 480px; width: 90%; border: 2px solid #333; text-align: center;">
+            <h2 style="color: white; margin-bottom: 5px;">✨ Style Message</h2>
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.85rem;">Cost: 5 CPHY</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <textarea id="styleMessage" placeholder="Your message..." maxlength="500" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem; min-height: 80px; resize: vertical;"></textarea>
+                
+                <select id="styleFont" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                    <option value="">Default (Nunito)</option>
+                    <option value="monospace">Monospace</option>
+                    <option value="cursive">Cursive</option>
+                    <option value="fantasy">Fantasy</option>
+                    <option value="comic">Comic Sans</option>
+                    <option value="arial">Arial</option>
+                    <option value="times">Times New Roman</option>
+                    <option value="impact">Impact</option>
+                    <option value="courier">Courier</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="verdana">Verdana</option>
+                    <option value="retro">Retro (Pixel)</option>
+                </select>
+                
+                <select id="styleColor" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                    <option value="">Default Color</option>
+                    <option value="#ff6b6b">Red</option>
+                    <option value="#4ecdc4">Teal</option>
+                    <option value="#45b7d1">Blue</option>
+                    <option value="#96ceb4">Green</option>
+                    <option value="#9c88db">Purple</option>
+                    <option value="#ffd93d">Gold</option>
+                    <option value="#ff8cc8">Pink</option>
+                    <option value="#00c8d8">Aqua</option>
+                    <option value="#e07a5f">Coral</option>
+                    <option value="#ffffff">White</option>
+                    <option value="rainbow">Rainbow</option>
+                </select>
+                
+                <select id="styleEffect" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                    <option value="">No Effect</option>
+                    <option value="glow">Glow</option>
+                    <option value="outline">Outline</option>
+                    <option value="shadow">Shadow</option>
+                    <option value="neon">Neon</option>
+                </select>
+                
+                <select id="styleTransform" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                    <option value="">Normal</option>
+                    <option value="uppercase">ALL CAPS</option>
+                    <option value="alternating">aLtErNaTiNg</option>
+                    <option value="leet">1337</option>
+                </select>
+                
+                <select id="styleSpacing" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                    <option value="">Normal Spacing</option>
+                    <option value="tight">Tight</option>
+                    <option value="wide">Wide</option>
+                </select>
+                
+                <div style="background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; padding: 16px; min-height: 60px;">
+                    <div style="color: #666; font-size: 0.75rem; margin-bottom: 8px;">Preview</div>
+                    <div id="stylePreview" style="font-size: 1.2rem; font-weight: 700; word-break: break-word;">Your styled message will appear here</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="cancelStyleBtn" style="flex: 1; padding: 12px; background: transparent; border: 2px solid #444; border-radius: 8px; color: #888; font-weight: 800; cursor: pointer;">Cancel</button>
+                <button id="submitStyleBtn" style="flex: 1; padding: 12px; background: var(--aqua); border: none; border-radius: 8px; color: #030810; font-weight: 800; cursor: pointer;">Send Styled (5 CPHY)</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Image Modal -->
+    <div id="imageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center;">
+        <div style="background: #1a1a2e; padding: 30px; border-radius: 12px; max-width: 480px; width: 90%; border: 2px solid #333; text-align: center;">
+            <h2 style="color: white; margin-bottom: 5px;">🖼️ Share Image</h2>
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.85rem;">Cost: 20 CPHY | Max 5MB (JPG, PNG)</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <input type="file" id="imageFile" accept="image/jpeg,image/png" style="display: none;">
+                <div id="imageDropZone" style="padding: 30px; background: #0f2040; border: 2px dashed #1e3a6a; border-radius: 8px; color: #888; cursor: pointer; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 8px;">📁</div>
+                    <div>Click to select or drag & drop image here</div>
+                </div>
+                <div id="imagePreview" style="display: none; max-height: 200px; overflow: hidden; border-radius: 8px;">
+                    <img id="imagePreviewImg" style="max-width: 100%; max-height: 200px; object-fit: contain;">
+                </div>
+                <input type="text" id="imageUrl" placeholder="Or paste image URL..." style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="imageCaption" placeholder="Caption (optional)" maxlength="200" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="cancelImageBtn" style="flex: 1; padding: 12px; background: transparent; border: 2px solid #444; border-radius: 8px; color: #888; font-weight: 800; cursor: pointer;">Cancel</button>
+                <button id="submitImageBtn" style="flex: 1; padding: 12px; background: var(--seafoam); border: none; border-radius: 8px; color: #030810; font-weight: 800; cursor: pointer;">Share Image (20 CPHY)</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GIF Modal -->
+    <div id="gifModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 500; align-items: center; justify-content: center;">
+        <div style="background: #1a1a2e; padding: 30px; border-radius: 12px; max-width: 480px; width: 90%; border: 2px solid #333; text-align: center;">
+            <h2 style="color: white; margin-bottom: 5px;">🎬 Share GIF</h2>
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.85rem;">Cost: 10 CPHY | Max 5MB (GIF) or paste URL</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <input type="file" id="gifFile" accept="image/gif" style="display: none;">
+                <button id="selectGifBtn" style="padding: 12px; background: #0f2040; border: 2px dashed #1e3a6a; border-radius: 8px; color: white; cursor: pointer;">📁 Select GIF or Paste</button>
+                <div id="gifPreview" style="display: none; max-height: 200px; overflow: hidden; border-radius: 8px;">
+                    <img id="gifPreviewImg" style="max-width: 100%; max-height: 200px; object-fit: contain;">
+                </div>
+                <input type="text" id="gifUrl" placeholder="Or paste GIF URL (Giphy, Tenor)..." style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+                <input type="text" id="gifCaption" placeholder="Caption (optional)" maxlength="200" style="width: 100%; padding: 12px; background: #0f2040; border: 2px solid #1e3a6a; border-radius: 8px; color: white; font-size: 1rem;">
+            </div>
+            
+            <div style="display: flex; gap: 10px;">
+                <button id="cancelGifBtn" style="flex: 1; padding: 12px; background: transparent; border: 2px solid #444; border-radius: 8px; color: #888; font-weight: 800; cursor: pointer;">Cancel</button>
+                <button id="submitGifBtn" style="flex: 1; padding: 12px; background: var(--coral); border: none; border-radius: 8px; color: #030810; font-weight: 800; cursor: pointer;">Share GIF (10 CPHY)</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Emoji Helper -->
+    <div id="emojiHelper" style="display: none; position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #1a1a2e; padding: 20px; border-radius: 12px; border: 2px solid #333; z-index: 400; max-width: 400px; width: 90%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="color: white; margin: 0;">😊 Emoji Shortcuts</h3>
+            <button onclick="closeEmojiHelper()" style="background: none; border: none; color: #888; cursor: pointer; font-size: 1.2rem;">✕</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 1.2rem;">
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('🙂')">🙂</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('😀')">😀</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('😂')">😂</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('🙁')">🙁</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('😉')">😉</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('😍')">😍</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('🤔')">🤔</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('👍')">👍</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('🔥')">🔥</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('💯')">💯</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('🚀')">🚀</div>
+            <div style="text-align: center; cursor: pointer; padding: 5px; border-radius: 4px;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='none'" onclick="insertEmoji('💀')">💀</div>
+        </div>
+        <p style="color: #666; font-size: 0.75rem; margin-top: 10px; margin-bottom: 0;">Tip: Type :) :( ;) :D for auto-conversion</p>
+    </div>
+    
+</body>
+</html>

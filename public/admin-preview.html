@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CPHY Tank - Admin Panel Preview</title>
+    <link rel="stylesheet" href="http://localhost:3000/styles.css">
+    <style>
+        body { 
+            background: #001a33; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+        .demo-container {
+            width: 400px;
+            background: var(--surface, #0a2a4a);
+            border-radius: 12px;
+            border: 2px solid #1a5a8a;
+            padding: 16px;
+        }
+        .panel-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+        .panel-tab {
+            padding: 6px 12px;
+            border: none;
+            background: #0d3d5c;
+            color: #7ab8d9;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .panel-tab.active {
+            background: #1a7ab8;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="panel-tabs">
+            <button class="panel-tab">Chat</button>
+            <button class="panel-tab">Friends</button>
+            <button class="panel-tab">DMs</button>
+            <button class="panel-tab">🔍</button>
+            <button class="panel-tab active">⚙️ Admin</button>
+        </div>
+        
+        <div class="panel-content" id="adminTab">
+            <div class="admin-container">
+                <h3>⚙️ Admin Dashboard</h3>
+                <div class="admin-stats" id="adminStats">
+                    <div class="stat-card"><span class="stat-value" id="adminUserCount">23</span><span class="stat-label">Users</span></div>
+                    <div class="stat-card"><span class="stat-value" id="adminMsgCount">70</span><span class="stat-label">Messages</span></div>
+                    <div class="stat-card"><span class="stat-value" id="adminFishCount">2</span><span class="stat-label">Fish</span></div>
+                    <div class="stat-card"><span class="stat-value" id="adminCphyLocked">120</span><span class="stat-label">CPHY Locked</span></div>
+                    <div class="stat-card"><span class="stat-value" id="adminTips">0</span><span class="stat-label">Tips</span></div>
+                    <div class="stat-card"><span class="stat-value" id="adminBanned">0</span><span class="stat-label">Banned</span></div>
+                </div>
+                <div class="admin-actions">
+                    <h4>Actions</h4>
+                    <div class="admin-form">
+                        <input type="text" id="adminTargetWallet" placeholder="Target wallet">
+                        <input type="text" id="adminBanReason" placeholder="Ban reason (optional)">
+                        <button id="adminBanBtn" class="btn-danger">Ban User</button>
+                        <button id="adminUnbanBtn" class="btn-secondary">Unban User</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

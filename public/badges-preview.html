@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPHY Badge Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0f1f3a 100%);
+            min-height: 100vh;
+            color: #e0e8f0;
+            padding: 40px 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #a0c8f0;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7aa8d0;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+        .section {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        .section-title {
+            font-size: 1.2rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2a5a8a;
+        }
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+        }
+        .badge-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 8px;
+            border-radius: 12px;
+            background: rgba(15, 30, 55, 0.85);
+            border: 2px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .badge-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .badge-card svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 8px;
+        }
+        .badge-name {
+            font-size: 0.75rem;
+            color: #a0c8f0;
+            text-align: center;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+        .badge-desc {
+            font-size: 0.65rem;
+            color: #7aa8d0;
+            text-align: center;
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+        .badge-state {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        /* Earned state */
+        .badge-card.earned {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.08);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+        }
+        .badge-card.earned .badge-state {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+        
+        /* In-progress state */
+        .badge-card.in-progress {
+            border-color: #6a7a8a;
+            background: rgba(100, 120, 140, 0.1);
+            opacity: 0.7;
+        }
+        .badge-card.in-progress .badge-state {
+            background: rgba(100, 120, 140, 0.3);
+            color: #a0b8d0;
+        }
+        .badge-card.in-progress svg {
+            filter: grayscale(0.6);
+        }
+        
+        /* Hidden state */
+        .badge-card.hidden {
+            border-color: #2a3a4a;
+            background: rgba(20, 30, 40, 0.6);
+            opacity: 0.4;
+        }
+        .badge-card.hidden .badge-state {
+            background: rgba(40, 50, 60, 0.4);
+            color: #5a6a7a;
+        }
+        .badge-card.hidden svg {
+            filter: grayscale(1) brightness(0.3);
+        }
+        
+        .controls {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #2a5a8a;
+            border-radius: 8px;
+            background: rgba(20, 40, 70, 0.8);
+            color: #a0c8f0;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: rgba(42, 90, 138, 0.4);
+            border-color: #4a8aca;
+        }
+        .btn.active {
+            background: #2a5a8a;
+            color: white;
+        }
+        
+        .tier-label {
+            font-size: 0.65rem;
+            color: #7aa8d0;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tier-label.bronze { color: #cd7f32; }
+        .tier-label.silver { color: #c0c0c0; }
+        .tier-label.gold { color: #ffd700; }
+    </style>
+</head>
+<body>
+    <h1>🏅 CPHY Badge Preview</h1>
+    <p class="subtitle">All 19 badge designs — earned, in-progress, and hidden states</p>
+    
+    <div class="controls">
+        <button class="btn active" onclick="setAllEarned()">All Earned</button>
+        <button class="btn" onclick="setAllInProgress()">All In Progress</button>
+        <button class="btn" onclick="setAllHidden()">All Hidden</button>
+        <button class="btn" onclick="setMixed()">Mixed Demo</button>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Milestone Badges</div>
+        <div class="badge-grid" id="milestoneGrid"></div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Tiered Badges</div>
+        <div class="badge-grid" id="tieredGrid"></div>
+    </div>
+    
+    <script src="badges-catalog.js"></script>
+    <script>
+        const allBadges = Object.values(BADGE_CATALOG);
+        const milestones = allBadges.filter(b => b.type === 'milestone');
+        const tiered = allBadges.filter(b => b.type === 'tier');
+        
+        function renderBadge(badge, state, progress) {
+            const tierClass = badge.tier === 1 ? 'bronze' : badge.tier === 2 ? 'silver' : badge.tier === 3 ? 'gold' : '';
+            const tierLabel = badge.tier ? `<div class="tier-label ${tierClass}">${['Bronze', 'Silver', 'Gold'][badge.tier - 1]}</div>` : '';
+            
+            let stateText = state;
+            if (state === 'in-progress' && progress) {
+                stateText = `${progress.current}/${progress.needed}`;
+            }
+            
+            return `
+                <div class="badge-card ${state}" title="${badge.description}">
+                    ${badge.svg}
+                    <div class="badge-name">${badge.name}</div>
+                    <div class="badge-desc">${badge.description}</div>
+                    ${tierLabel}
+                    <div class="badge-state">${stateText}</div>
+                </div>
+            `;
+        }
+        
+        function renderGrid() {
+            document.getElementById('milestoneGrid').innerHTML = milestones.map(b => {
+                const state = getBadgeState(b.id, currentStats);
+                const progress = getBadgeProgress(b.id, currentStats);
+                return renderBadge(b, state, progress);
+            }).join('');
+            
+            document.getElementById('tieredGrid').innerHTML = tiered.map(b => {
+                const state = getBadgeState(b.id, currentStats);
+                const progress = getBadgeProgress(b.id, currentStats);
+                return renderBadge(b, state, progress);
+            }).join('');
+        }
+        
+        let currentStats = {};
+        
+        function setAllEarned() {
+            currentStats = {
+                fishBought: 100, biggestFishBought: 1, feeds: 1000, messages: 50000,
+                communityFood: 500000, cleanSeconds: 10000, aliveStreakDays: 100, totalSpent: 2000000
+            };
+            updateButtons('setAllEarned');
+            renderGrid();
+        }
+        
+        function setAllInProgress() {
+            currentStats = {
+                fishBought: 0, biggestFishBought: 0, feeds: 5, messages: 50,
+                communityFood: 50, cleanSeconds: 30, aliveStreakDays: 3, totalSpent: 5000
+            };
+            updateButtons('setAllInProgress');
+            renderGrid();
+        }
+        
+        function setAllHidden() {
+            currentStats = {
+                fishBought: 0, biggestFishBought: 0, feeds: 0, messages: 0,
+                communityFood: 0, cleanSeconds: 0, aliveStreakDays: 0, totalSpent: 0
+            };
+            updateButtons('setAllHidden');
+            renderGrid();
+        }
+        
+        function setMixed() {
+            currentStats = {
+                fishBought: 1, biggestFishBought: 1, feeds: 25, messages: 500,
+                communityFood: 5000, cleanSeconds: 300, aliveStreakDays: 15, totalSpent: 50000
+            };
+            updateButtons('setMixed');
+            renderGrid();
+        }
+        
+        function updateButtons(active) {
+            document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // Initial render
+        setAllEarned();
+    </script>
+</body>
+</html>

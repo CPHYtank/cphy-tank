@@ -1,0 +1,28 @@
+{
+  "name": "cphy-tank",
+  "version": "1.0.0",
+  "description": "CPHY Community Fish Tank - Interactive Crypto Aquarium",
+  "scripts": {
+    "test": "cd server && npm test",
+    "test:server": "cd server && npm run test:server",
+    "test:frontend": "cd server && npm run test:frontend",
+    "test:integration": "cd server && npm run test:integration",
+    "test:coverage": "cd server && npm run test:coverage",
+    "test:watch": "cd server && npm run test:watch",
+    "start": "cd server && npm start",
+    "dev": "cd server && npm run dev"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "jest": "^30.4.2",
+    "jest-canvas-mock": "^2.5.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "jsdom": "^29.1.1",
+    "solc": "^0.8.35",
+    "supertest": "^7.2.2"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "playwright": "^1.61.0"
+  }
+}
