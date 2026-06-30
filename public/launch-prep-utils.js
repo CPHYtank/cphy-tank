@@ -37,7 +37,7 @@ async function checkOnboarding() {
     
     try {
         // Check if user has a real username (not auto-generated like 0x1234abcd)
-        const res = await fetch(`${API_URL}/api/agent/user?wallet=${currentUser}`);
+        const res = await fetch(`${API_URL}/api/user?wallet=${currentUser}`);
         const user = await res.json();
         
         const isAutoUsername = !user.username || /^0x[0-9a-f]{8}$/i.test(user.username);
@@ -95,7 +95,7 @@ async function submitUsername() {
     errorDiv.textContent = '';
     
     try {
-        const res = await fetch(`${API_URL}/api/agent/user/username`, {
+        const res = await fetch(`${API_URL}/api/user/username`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ wallet: currentUser, username })
